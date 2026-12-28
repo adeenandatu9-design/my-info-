@@ -1,0 +1,6 @@
+{
+  "name": "โต้งย่างโฮมสเตย์",
+  "description": "เว็บไซต์บ้านเช่าโต้งย่างโฮมสเตย์ พร้อมรายละเอียดบ้านพักทั้ง 4 หลัง กิจกรรมรอบบ้าน ระบบทดลองจองตรง และเอกสาร PRD",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
