@@ -235,7 +235,7 @@ export function ContactView({
                   className="w-full px-3.5 py-2.5 rounded-lg border border-sage-border bg-canvas text-ink text-sm focus:border-sage-primary focus:outline-none"
                 >
                   <option>สอบถามวันว่างและราคา</option>
-                  <option>เหมาทั้ง 4 หลังสำหรับครอบครัวหรือกลุ่ม</option>
+                  <option>สอบถามการเข้าพักสำหรับครอบครัวหรือกลุ่ม</option>
                   <option>สอบถามกิจกรรมรอบบ้านและอาหาร</option>
                   <option>ขอข้อมูลการเดินทางและรถรับ–ส่ง</option>
                   <option>เรื่องอื่นๆ</option>

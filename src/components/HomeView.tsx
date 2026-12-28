@@ -4,6 +4,7 @@ import {
   ACTIVITIES,
   ACTIVITY_COFFEE_IMAGE,
   HERO_IMAGE,
+  HERO_SECONDARY_IMAGE,
   HOUSES,
   PRD_MARKDOWN,
 } from '../data/homestayData';
@@ -52,9 +53,9 @@ export function HomeView({
           </h1>
 
           <p className="mt-5 max-w-[580px] text-[16px] sm:text-[17.5px] leading-[1.72] text-ink-muted">
-            เอกสารวางแผนเว็บไซต์สำหรับโฮมสเตย์ส่วนตัวของเราเอง เพื่อเล่าเรื่องบ้านพักทั้ง 4 หลัง
-            แนะนำกิจกรรมรอบบ้าน และรับจองตรงกับเจ้าบ้านโดยไม่เสียค่าธรรมเนียมตัวกลาง
-            ในโทนสีเขียวอ่อนเซจผสานเหลืองแสงเช้านวล
+            ยินดีต้อนรับสู่บ้านเช่า โต้งย่างโฮมสเตย์ ท่ามกลางวิวภูเขาและแนวป่าไผ่แสนร่มรื่น
+            เหมาะสำหรับทั้งคู่รัก ครอบครัว และกลุ่มเพื่อน จองตรงกับเจ้าบ้านได้ง่ายๆ
+            <br className="hidden sm:inline" /> บรรยากาศเงียบสงบและกิจกรรมพักผ่อนรอบบ้าน
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -87,14 +88,24 @@ export function HomeView({
           </div>
         </div>
 
-        {/* Hero photograph */}
-        <div className="mt-11 rounded-2xl overflow-hidden border border-sage-border bg-sage-tint aspect-[16/8.6]">
-          <SafeImage
-            src={HERO_IMAGE}
-            alt="บ้านพักไม้สักและผนังปูนสีครีมของโต้งย่างโฮมสเตย์ท่ามกลางกอไผ่ในแสงเช้า"
-            fallbackTitle="โต้งย่างโฮมสเตย์"
-            className="w-full h-full object-cover object-center"
-          />
+        {/* Hero photographs (user-provided real homestay photos) */}
+        <div className="mt-11 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="rounded-2xl overflow-hidden border border-sage-border bg-sage-tint aspect-[4/3]">
+            <SafeImage
+              src={HERO_IMAGE}
+              alt="บรรยากาศบ้านพักโต้งย่างโฮมสเตย์พร้อมวิวภูเขาและท้องฟ้าเปิด"
+              fallbackTitle="โต้งย่างโฮมสเตย์"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-sage-border bg-sage-tint aspect-[4/3]">
+            <SafeImage
+              src={HERO_SECONDARY_IMAGE}
+              alt="บ้านพักแฝดสีขาวโอบล้อมด้วยกอไผ่เขียวร่มรื่นที่โต้งย่างโฮมสเตย์"
+              fallbackTitle="บ้านพักท่ามกลางป่าไผ่"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
         </div>
       </section>
 
@@ -102,10 +113,10 @@ export function HomeView({
       <section className="max-w-[1160px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-sage-border divide-y lg:divide-y-0 lg:divide-x divide-sage-border">
           <div className="py-6 lg:pr-6">
-            <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary tabular-nums">
-              4 หลัง
+            <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary">
+              เป็นส่วนตัว
             </p>
-            <p className="mt-1 text-sm text-ink-muted">บ้านพักไม้ส่วนตัว แยกสัดส่วนชัดเจน</p>
+            <p className="mt-1 text-sm text-ink-muted">บ้านพักแยกสัดส่วนท่ามกลางธรรมชาติ</p>
           </div>
           <div className="py-6 lg:px-6 pl-4 sm:pl-6">
             <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary tabular-nums">
@@ -114,10 +125,10 @@ export function HomeView({
             <p className="mt-1 text-sm text-ink-muted">ค่าธรรมเนียมตัวกลางเมื่อจองตรง</p>
           </div>
           <div className="py-6 lg:px-6">
-            <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary tabular-nums">
-              2–8 ท่าน
+            <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary">
+              วิวป่าไผ่
             </p>
-            <p className="mt-1 text-sm text-ink-muted">รองรับทั้งคู่รัก ครอบครัว และกลุ่มเพื่อน</p>
+            <p className="mt-1 text-sm text-ink-muted">อากาศเย็นสบาย เงียบสงบตลอดวัน</p>
           </div>
           <div className="py-6 lg:pl-6 pl-4 sm:pl-6">
             <p className="font-display font-bold text-2xl sm:text-[26px] text-sage-primary">
@@ -128,13 +139,13 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4 Houses preview section */}
+      {/* Single House showcase section */}
       <section className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
           <div>
             <p className="text-sm text-ink-subtle">ที่พักส่วนตัวของเรา</p>
             <h2 className="mt-1.5 font-display font-bold text-[26px] sm:text-[32px] text-ink">
-              บ้านพักทั้ง 4 หลัง
+              บ้านพักของเรา
             </h2>
           </div>
           <button
@@ -142,57 +153,71 @@ export function HomeView({
             onClick={() => onSelectTab('houses')}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-primary hover:text-sage-hover cursor-pointer whitespace-nowrap self-start sm:self-auto"
           >
-            <span>ดูทั้งหมดและทดลองจอง</span>
+            <span>ดูรายละเอียดและทดลองจอง</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8">
           {HOUSES.map((house) => (
             <article
               key={house.id}
-              className="group bg-surface rounded-2xl border border-sage-border overflow-hidden flex flex-col"
+              className="group bg-surface rounded-2xl border border-sage-border overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch"
             >
               <button
                 type="button"
                 onClick={() => onBookHouse(house.id)}
-                className="block w-full aspect-[4/3] overflow-hidden bg-sage-tint cursor-pointer text-left"
+                className="md:col-span-5 block w-full aspect-[3/4] md:aspect-auto md:max-h-[520px] overflow-hidden bg-sage-tint cursor-pointer text-left"
               >
                 <SafeImage
                   src={house.image}
                   alt={`${house.name} — ${house.subtitle}`}
                   fallbackTitle={house.name}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </button>
 
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display font-semibold text-xl text-ink">{house.name}</h3>
-                  <span className="font-display font-semibold text-[16px] text-sage-primary tabular-nums whitespace-nowrap shrink-0">
-                    {house.pricePerNight.toLocaleString('th-TH')} บาท
-                    <span className="text-xs font-normal text-ink-subtle"> / คืน</span>
-                  </span>
+              <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs text-ink-subtle">
+                    {house.code} <span aria-hidden="true">·</span> {house.viewLabel}{' '}
+                    <span aria-hidden="true">·</span> สูงสุด {house.maxGuests} ท่าน{' '}
+                    <span aria-hidden="true">·</span> {house.areaSqm} ตร.ม.
+                  </p>
+
+                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="font-display font-bold text-2xl sm:text-[28px] text-ink">
+                      {house.name}
+                    </h3>
+                    <span className="font-display font-semibold text-xl text-sage-primary tabular-nums whitespace-nowrap shrink-0">
+                      {house.pricePerNight.toLocaleString('th-TH')} บาท
+                      <span className="text-sm font-normal text-ink-subtle"> / คืน</span>
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-[15.5px] leading-relaxed text-ink-muted">
+                    {house.subtitle} — {house.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-2 text-sm text-ink-muted">
+                    {house.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-sage-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <p className="mt-1.5 text-xs text-ink-subtle">
-                  {house.code} <span aria-hidden="true">·</span> {house.viewLabel}{' '}
-                  <span aria-hidden="true">·</span> สูงสุด {house.maxGuests} ท่าน{' '}
-                  <span aria-hidden="true">·</span> {house.areaSqm} ตร.ม.
-                </p>
-
-                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-muted flex-1">
-                  {house.subtitle} — {house.description}
-                </p>
-
-                <div className="mt-5 pt-4 border-t border-sage-border flex items-center justify-between gap-4">
-                  <span className="text-xs text-ink-subtle">
-                    {house.bedrooms} ห้องนอน <span aria-hidden="true">·</span> {house.bathrooms} ห้องน้ำ
+                <div className="mt-8 pt-5 border-t border-sage-border flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-sm text-ink-subtle">
+                    {house.bedrooms} ห้องนอน <span aria-hidden="true">·</span> {house.bathrooms} ห้องน้ำ{' '}
+                    <span aria-hidden="true">·</span> สิ่งอำนวยความสะดวก {house.amenities.length} รายการ
                   </span>
                   <button
                     type="button"
                     onClick={() => onBookHouse(house.id)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-primary hover:text-sage-hover cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sage-primary hover:bg-sage-hover text-white text-sm font-medium cursor-pointer whitespace-nowrap transition-colors"
                   >
                     <span>เลือกจองหลังนี้</span>
                     <ArrowRight className="w-4 h-4" />
@@ -267,7 +292,7 @@ export function HomeView({
                 เอกสารกำหนดความต้องการผลิตภัณฑ์ (PRD)
               </h2>
               <p className="mt-2 text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                รวมขอบเขตฟีเจอร์ โครงสร้างข้อมูลบ้านพักทั้ง 4 หลัง และระบบสีเขียวเซจ–เหลืองแสงเช้า
+                รวมขอบเขตฟีเจอร์ โครงสร้างข้อมูลบ้านพัก และระบบสีเขียวเซจ–เหลืองแสงเช้า
                 พร้อมคัดลอกหรือดาวน์โหลดเป็นไฟล์ Markdown เพื่อนำไปใช้งานต่อได้ทันที
               </p>
             </div>
@@ -296,7 +321,7 @@ export function HomeView({
           <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-sage-tint">
             {[
               { id: 'overview' as PrdTab, label: 'ภาพรวมและเป้าหมาย' },
-              { id: 'houses' as PrdTab, label: 'ตารางบ้านพัก 4 หลัง' },
+              { id: 'houses' as PrdTab, label: 'ตารางบ้านพัก' },
               { id: 'tokens' as PrdTab, label: 'ชุดสีและการออกแบบ' },
               { id: 'markdown' as PrdTab, label: 'ไฟล์ Markdown' },
             ].map((tab) => (
@@ -324,7 +349,7 @@ export function HomeView({
                     01. เป้าหมายหลัก
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    เปิดช่องทางจองตรงกับเจ้าบ้านสำหรับบ้านพักทั้ง 4 หลัง ลดค่าธรรมเนียมตัวกลางเหลือ 0%
+                    เปิดช่องทางจองตรงกับเจ้าบ้านสำหรับบ้านพักโต้งย่าง ลดค่าธรรมเนียมตัวกลางเหลือ 0%
                     และเล่าเรื่องบรรยากาศบ้านสวนอย่างจริงใจ
                   </p>
                 </div>

@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BOOKING_ADDONS, HOUSES } from '../data/homestayData';
-import { BookingRecord, HouseCategory } from '../types/homestay';
+import { BookingRecord } from '../types/homestay';
 import { SafeImage } from './SafeImage';
 
 interface HousesBookingViewProps {
@@ -19,14 +19,6 @@ interface HousesBookingViewProps {
   onGoToBookings: () => void;
   onCopyText: (text: string, label: string) => void;
 }
-
-const FILTER_OPTIONS: Array<{ id: HouseCategory; label: string }> = [
-  { id: 'all', label: 'ทั้งหมด (4)' },
-  { id: 'couple', label: 'สำหรับคู่รัก (2 ท่าน)' },
-  { id: 'family', label: 'ครอบครัว / กลุ่ม (4–8 ท่าน)' },
-  { id: 'paddy', label: 'วิวทุ่งนา' },
-  { id: 'bamboo', label: 'วิวป่าไผ่' },
-];
 
 function formatDateInput(date: Date): string {
   const y = date.getFullYear();
@@ -70,7 +62,6 @@ export function HousesBookingView({
   onCopyText,
 }: HousesBookingViewProps) {
   const defaultDates = useMemo(() => getDefaultDates(), []);
-  const [filter, setFilter] = useState<HouseCategory>('all');
   const [selectedHouseId, setSelectedHouseId] = useState<string>(initialHouseId || HOUSES[0].id);
   const [checkIn, setCheckIn] = useState(defaultDates.checkIn);
   const [checkOut, setCheckOut] = useState(defaultDates.checkOut);
@@ -102,10 +93,7 @@ export function HousesBookingView({
     }
   }, [selectedHouse.maxGuests, guests]);
 
-  const filteredHouses = useMemo(() => {
-    if (filter === 'all') return HOUSES;
-    return HOUSES.filter((house) => house.categoryTags.includes(filter));
-  }, [filter]);
+  const filteredHouses = HOUSES;
 
   const nights = useMemo(() => calcNights(checkIn, checkOut), [checkIn, checkOut]);
   const roomSubtotal = nights * selectedHouse.pricePerNight;
@@ -219,30 +207,11 @@ export function HousesBookingView({
           บ้านพักและทดลองจอง
         </h1>
         <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">
-          เลือกชมบ้านพักทั้ง 4 หลัง กรองตามบรรยากาศหรือจำนวนผู้เข้าพัก
-          แล้วทดลองคำนวณราคาและส่งคำขอจองตรงได้ทางด้านขวา
+          ดูรายละเอียดบ้านพักและทดลองคำนวณราคาเพื่อส่งคำขอจองตรงกับเจ้าบ้านได้ทางด้านขวา
         </p>
       </div>
 
-      {/* Interactive category filter controls */}
-      <div className="mt-8 flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-sage-tint w-fit">
-        {FILTER_OPTIONS.map((opt) => (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => setFilter(opt.id)}
-            className={`px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
-              filter === opt.id
-                ? 'bg-surface text-sage-primary shadow-sm'
-                : 'text-ink-muted hover:text-ink'
-            }`}
-          >
-            {opt.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Main split: Houses list (7) + Sticky booking form (5) */}
+      {/* Main split: House card (7) + Sticky booking form (5) */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
           {filteredHouses.map((house) => {
@@ -257,12 +226,12 @@ export function HousesBookingView({
                 }`}
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-sage-tint overflow-hidden">
+                  <div className="sm:col-span-5 aspect-[3/4] sm:aspect-auto bg-sage-tint overflow-hidden">
                     <SafeImage
                       src={house.image}
                       alt={`${house.name} — ${house.subtitle}`}
                       fallbackTitle={house.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
 
@@ -417,25 +386,6 @@ export function HousesBookingView({
                   {selectedHouse.pricePerNight.toLocaleString('th-TH')} บาท{' '}
                   <span className="font-normal text-ink-subtle">/ คืน · สูงสุด {selectedHouse.maxGuests} ท่าน</span>
                 </p>
-              </div>
-
-              {/* House selector */}
-              <div>
-                <label htmlFor="house-select" className="block text-sm font-medium text-ink mb-1.5">
-                  เลือกบ้านพัก
-                </label>
-                <select
-                  id="house-select"
-                  value={selectedHouse.id}
-                  onChange={(e) => setSelectedHouseId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-sage-border bg-canvas text-ink text-sm focus:border-sage-primary focus:outline-none"
-                >
-                  {HOUSES.map((h) => (
-                    <option key={h.id} value={h.id}>
-                      {h.name} — {h.pricePerNight.toLocaleString('th-TH')} บาท/คืน (สูงสุด {h.maxGuests} ท่าน)
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {/* Date range */}
