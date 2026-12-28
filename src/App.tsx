@@ -22,13 +22,14 @@ import {
 const BOOKINGS_KEY = 'tongyang_bookings_v1';
 const INQUIRIES_KEY = 'tongyang_inquiries_v1';
 
-function readStorage<T>(key: string, fallback: T): T {
+function readStorageArray<T>(key: string): T[] {
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
@@ -36,10 +37,10 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [preselectedHouseId, setPreselectedHouseId] = useState<string | undefined>(undefined);
   const [bookings, setBookings] = useState<BookingRecord[]>(() =>
-    readStorage<BookingRecord[]>(BOOKINGS_KEY, [])
+    readStorageArray<BookingRecord>(BOOKINGS_KEY)
   );
   const [inquiries, setInquiries] = useState<InquiryRecord[]>(() =>
-    readStorage<InquiryRecord[]>(INQUIRIES_KEY, [])
+    readStorageArray<InquiryRecord>(INQUIRIES_KEY)
   );
   const [prdCopied, setPrdCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
