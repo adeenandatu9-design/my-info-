@@ -1,7 +1,13 @@
 import { Activity, BookingAddOn, FaqItem, House } from '../types/homestay';
+import heroTongyangImg from '../assets/images/hero_tongyang_homestay_1798451504640.jpg';
+import activityCoffeeImg from '../assets/images/activity_morning_coffee_1798451506030.jpg';
+import houseBambooMistImg from '../assets/images/house_bamboo_mist_1798451503349.jpg';
+import houseGoldenPaddyImg from '../assets/images/house_golden_paddy_1798451504890.jpg';
+import houseMorningDewImg from '../assets/images/house_morning_dew_1798451505947.jpg';
+import houseBigCanopyImg from '../assets/images/house_big_canopy_1798451505015.jpg';
 
-export const HERO_IMAGE = '/src/assets/images/hero_tongyang_homestay_1798451504640.jpg';
-export const ACTIVITY_COFFEE_IMAGE = '/src/assets/images/activity_morning_coffee_1798451506030.jpg';
+export const HERO_IMAGE = heroTongyangImg;
+export const ACTIVITY_COFFEE_IMAGE = activityCoffeeImg;
 
 export const HOUSES: House[] = [
   {
@@ -11,7 +17,7 @@ export const HOUSES: House[] = [
     subtitle: 'กระท่อมไม้สักริมกอไผ่สำหรับคู่รัก',
     description:
       'บ้านพักหลังเล็กที่ซ่อนตัวอยู่ท่ามกลางแนวไผ่สีเขียวอ่อน พร้อมระเบียงไม้นั่งฟังเสียงลมและหมอกยามเช้า ตกแต่งด้วยปูนเปลือยผสมไม้เก่าและผ้าลินินสีธรรมชาติ',
-    image: '/src/assets/images/house_bamboo_mist_1798451503349.jpg',
+    image: houseBambooMistImg,
     pricePerNight: 1850,
     maxGuests: 2,
     bedrooms: 1,
@@ -29,7 +35,7 @@ export const HOUSES: House[] = [
     subtitle: 'บ้านไม้ยกพื้นเปิดรับวิวทุ่งนา 180 องศา',
     description:
       'ออกแบบให้ประตูกระจกบานเลื่อนเปิดกว้างรับแสงอาทิตย์ขึ้นเหนือคันนา นอนชมหมอกลอยเหนือยอดข้าวจากเตียงได้โดยตรง เหมาะสำหรับคู่รักหรือคนทำงานที่อยากพักใจ',
-    image: '/src/assets/images/house_golden_paddy_1798451504890.jpg',
+    image: houseGoldenPaddyImg,
     pricePerNight: 2200,
     maxGuests: 2,
     bedrooms: 1,
@@ -47,7 +53,7 @@ export const HOUSES: House[] = [
     subtitle: 'บ้านคอร์ทกลางสวนเฟิร์น เงียบสงบและเป็นส่วนตัว',
     description:
       'ผสานผนังฉาบปูนโทนเขียวเซจเข้ากับไม้สักธรรมชาติ มีคอร์ทยาร์ดส่วนตัวกลางบ้านสำหรับนั่งจิบชาสมุนไพรยามเช้า พร้อมพื้นที่พักผ่อนที่รองรับครอบครัวขนาดเล็ก',
-    image: '/src/assets/images/house_morning_dew_1798451505947.jpg',
+    image: houseMorningDewImg,
     pricePerNight: 2950,
     maxGuests: 4,
     bedrooms: 2,
@@ -65,7 +71,7 @@ export const HOUSES: House[] = [
     subtitle: 'บ้านไม้สองชั้นใต้ร่มเงาไม้ใหญ่สำหรับครอบครัวและกลุ่มเพื่อน',
     description:
       'บ้านหลังใหญ่ที่สุดของโต้งย่างโฮมสเตย์ มาพร้อมชานไม้กว้างใต้ร่มไม้ใหญ่และโต๊ะอาหารตัวยาว รองรับมื้อค่ำแสนอบอุ่น ครัวเปิดพร้อมอุปกรณ์ครบครัน และเปลญวนรับลมเย็นทั้งวัน',
-    image: '/src/assets/images/house_big_canopy_1798451505015.jpg',
+    image: houseBigCanopyImg,
     pricePerNight: 4600,
     maxGuests: 8,
     bedrooms: 3,
